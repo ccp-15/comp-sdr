@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homepay — Daniele Compensation Plan</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff; --bg-secondary: #f6f5f1;
+    --text: #1a1a18; --text-secondary: #6b6b67;
+    --border: rgba(0,0,0,0.12); --border-secondary: rgba(0,0,0,0.22);
+    --radius-md: 8px; --radius-lg: 12px;
+    --blue-50: #E6F1FB; --blue-800: #0C447C;
+    --green-50: #E1F5EE; --green-800: #085041;
+    --amber-50: #FAEEDA; --amber-800: #633806;
+    --red-50: #FCEBEB; --red-800: #791F1F;
+    --purple-50: #EEEDFE; --purple-800: #3C3489;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a; --bg-secondary: #252523;
+      --text: #f0efe9; --text-secondary: #9a9994;
+      --border: rgba(255,255,255,0.10); --border-secondary: rgba(255,255,255,0.18);
+      --blue-50: #0c2a45; --blue-800: #85B7EB;
+      --green-50: #082e20; --green-800: #5DCAA5;
+      --amber-50: #2e1f06; --amber-800: #EF9F27;
+      --red-50: #2e0d0d; --red-800: #F09595;
+      --purple-50: #1a1640; --purple-800: #AFA9EC;
+    }
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg-secondary); color: var(--text); font-size: 15px; line-height: 1.6; padding: 2rem 1rem; }
+  .container { max-width: 760px; margin: 0 auto; }
+  .header { margin-bottom: 2rem; }
+  .header h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .header p { font-size: 14px; color: var(--text-secondary); }
+  .card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
+  .mc { background: var(--bg-secondary); border-radius: var(--radius-md); padding: .875rem 1rem; }
+  .mc .lbl { font-size: 12px; color: var(--text-secondary); margin-bottom: 3px; }
+  .mc .val { font-size: 20px; font-weight: 500; }
+  .mc .sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .g2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .g3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  .g4 { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+  .g5 { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px; }
+  .sec-hd { font-size: 15px; font-weight: 500; margin: 0 0 1rem; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: var(--radius-md); font-weight: 500; white-space: nowrap; }
+  .b-blue   { background: var(--blue-50);   color: var(--blue-800); }
+  .b-green  { background: var(--green-50);  color: var(--green-800); }
+  .b-amber  { background: var(--amber-50);  color: var(--amber-800); }
+  .b-red    { background: var(--red-50);    color: var(--red-800); }
+  .b-purple { background: var(--purple-50); color: var(--purple-800); }
+  .rule-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 13px; border-bottom: 0.5px solid var(--border); }
+  .rule-row:last-child { border-bottom: none; }
+  .rl { color: var(--text-secondary); }
+  .rv { font-weight: 500; }
+  .hr { border: none; border-top: 0.5px solid var(--border); margin: 1rem 0; }
+  .sc-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-bottom: 1rem; }
+  .sc-card { border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem; cursor: pointer; background: var(--bg); }
+  .sc-card.on { border: 2px solid #378ADD; background: var(--bg-secondary); }
+  .sc-card .sc-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .sc-card .sc-sub  { font-size: 12px; color: var(--text-secondary); }
+  .rules-toggle { display: flex; justify-content: space-between; align-items: center; cursor: pointer; width: 100%; background: none; border: none; color: var(--text); padding: 0; }
+  .pgw { background: var(--border); border-radius: 3px; height: 6px; width: 100%; overflow: hidden; margin: 6px 0 3px; }
+  .pgf { height: 6px; border-radius: 3px; transition: width .3s, background .3s; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+  table.tbl th { text-align: left; font-weight: 500; font-size: 12px; color: var(--text-secondary); padding: 0 0 8px; border-bottom: 0.5px solid var(--border); }
+  table.tbl td { padding: 8px 0; border-bottom: 0.5px solid var(--border); vertical-align: middle; }
+  table.tbl tr:last-child td { border-bottom: none; }
+  table.tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.tbl .muted { color: var(--text-secondary); }
+  input[type=range] { -webkit-appearance: none; appearance: none; height: 4px; background: var(--border-secondary); border-radius: 2px; outline: none; cursor: pointer; width: 120px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--text); cursor: pointer; }
+  .ctrl-lbl { font-size: 12px; color: var(--text-secondary); margin-bottom: 5px; }
+  .note { font-size: 12px; color: var(--text-secondary); background: var(--bg-secondary); border-radius: var(--radius-md); padding: 10px 12px; margin-top: 10px; }
+  @media (max-width: 560px) { .g4 { grid-template-columns: repeat(2,1fr); } .g5 { grid-template-columns: repeat(3,1fr); } .sc-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Homepay — Sales compensation plan</h1>
+    <p>Founding Sales Representative &nbsp;·&nbsp; 7-month projection (Jun–Dec 2026)</p>
+  </div>
+
+  <div class="card">
+    <button class="rules-toggle" onclick="toggleRules()">
+      <span class="sec-hd" style="margin:0">Compensation rules</span>
+      <span style="font-size:13px;color:var(--text-secondary)" id="rules-lbl"><i class="ti ti-chevron-down" style="font-size:15px;vertical-align:-2px"></i> Show</span>
+    </button>
+    <div id="rules-body" style="display:none;margin-top:1.25rem">
+      <p style="font-size:13px;color:var(--text-secondary);margin:0 0 1rem">Base salary: <strong style="color:var(--text)">€28,000/year</strong> &nbsp;·&nbsp; OTE range: <strong style="color:var(--text)">€38–42K</strong> annualised</p>
+
+      <p style="font-size:13px;font-weight:500;margin:0 0 8px">Component A — fee per contract sold</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin:0 0 5px">Paid at the time of sale, once the customer's first payment is confirmed. Annual contracts pay ×2 in the same quarter.</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin:0 0 10px"><strong style="color:var(--text)">Cancellation rule:</strong> if a contract is cancelled before the first payment clears, no fee is paid. Once payment is confirmed, the fee is earned regardless of subsequent cancellation.</p>
+      <div class="g3" style="margin-bottom:1rem">
+        <div class="mc" style="text-align:center"><div class="lbl">Solo</div><div class="val" style="font-size:17px">€6 <span style="font-size:11px;font-weight:400;color:var(--text-secondary)">/mo</span></div><div class="sub">Annual: €12</div></div>
+        <div class="mc" style="text-align:center;border:1.5px solid #378ADD"><div class="lbl">Team</div><div class="val" style="font-size:17px">€20 <span style="font-size:11px;font-weight:400;color:var(--text-secondary)">/mo</span></div><div class="sub">Annual: €40</div></div>
+        <div class="mc" style="text-align:center"><div class="lbl">Agency</div><div class="val" style="font-size:17px">€50 <span style="font-size:11px;font-weight:400;color:var(--text-secondary)">/mo</span></div><div class="sub">Annual: €100</div></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <p style="font-size:13px;font-weight:500;margin:0 0 8px">Component B — quarterly active contracts bonus</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin:0 0 10px">Active = agency manages at least 1 deposit within 30 days of signing. Q3 target (22) is set below the sales target to account for onboarding friction during ramp-up (~75–80% activation rate expected).</p>
+      <div class="g2" style="margin-bottom:10px">
+        <div class="mc"><div class="lbl">Q3 target (Jun–Sep)</div><div class="val" style="font-size:17px">22 active</div><div class="sub">Bonus base: €300</div></div>
+        <div class="mc"><div class="lbl">Q4 target (Oct–Dec)</div><div class="val" style="font-size:17px">50 active</div><div class="sub">Bonus base: €400</div></div>
+      </div>
+      <div class="g5">
+        <div class="mc" style="text-align:center"><div style="color:var(--text-secondary);font-size:11px;margin-bottom:3px">Below 80%</div><span class="badge b-red">€0</span></div>
+        <div class="mc" style="text-align:center"><div style="color:var(--text-secondary);font-size:11px;margin-bottom:3px">80–99%</div><span style="font-size:12px;font-weight:500">Linear</span></div>
+        <div class="mc" style="text-align:center"><div style="color:var(--text-secondary);font-size:11px;margin-bottom:3px">100–119%</div><span class="badge b-blue">×1.0</span></div>
+        <div class="mc" style="text-align:center"><div style="color:var(--text-secondary);font-size:11px;margin-bottom:3px">120–149%</div><span class="badge b-amber">×1.25</span></div>
+        <div class="mc" style="text-align:center"><div style="color:var(--text-secondary);font-size:11px;margin-bottom:3px">≥150%</div><span class="badge b-green">×1.5</span></div>
+      </div>
+      <div class="note">
+        Q3: entry 80% = 18 active &nbsp;·&nbsp; on target = 22 &nbsp;·&nbsp; stretch ≥150% = 33<br>
+        Q4: entry 80% = 40 active &nbsp;·&nbsp; on target = 50 &nbsp;·&nbsp; stretch ≥150% = 75
+      </div>
+
+      <div class="hr"></div>
+      <p style="font-size:13px;font-weight:500;margin:0 0 4px">Component C — company bonus</p>
+      <p style="font-size:12px;color:var(--text-secondary);margin:0">€2,800 if Homepay reaches 1,000 managed deposits by Dec 31. Team-wide objective.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="sec-hd">Settings</p>
+    <div class="ctrl-lbl">Annual contracts</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <input type="range" min="0" max="60" step="5" value="20" id="ann-sl" oninput="upd()">
+      <span id="ann-out" style="font-size:13px;font-weight:500;min-width:30px">20%</span>
+    </div>
+    <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">Plan mix: 40% Solo · 40% Team · 20% Agency</div>
+  </div>
+
+  <div style="margin-bottom:1rem">
+    <p class="sec-hd">Choose a scenario</p>
+    <div class="sc-grid">
+      <div class="sc-card on" onclick="setSc('cons',this)"><div class="sc-name">Conservador</div><div class="sc-sub">80% of quarterly target</div></div>
+      <div class="sc-card" onclick="setSc('base',this)"><div class="sc-name">Base</div><div class="sc-sub">100% of quarterly target</div></div>
+      <div class="sc-card" onclick="setSc('opt',this)"><div class="sc-name">Óptimo</div><div class="sc-sub">125% of quarterly target</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="sec-hd">Monthly breakdown — Component A</p>
+    <p style="font-size:12px;color:var(--text-secondary);margin:-0.5rem 0 1rem">Contracts sold per month · mix 40% Solo / 40% Team / 20% Agency</p>
+    <table class="tbl">
+      <thead><tr>
+        <th style="width:52px">Month</th><th style="width:40px" class="num">Q</th>
+        <th class="num">Contracts</th><th class="num">Solo</th><th class="num">Team</th><th class="num">Agency</th><th class="num">Comp A</th>
+      </tr></thead>
+      <tbody id="month-body"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <p class="sec-hd">Component B — quarterly performance</p>
+    <div id="compb-body"></div>
+  </div>
+
+  <div style="margin-bottom:2rem">
+    <p class="sec-hd">Total earnings — 7 months</p>
+    <div class="g4" id="total-cards"></div>
+  </div>
+
+</div>
+<script>
+const FEES={solo:{m:6,a:12},team:{m:20,a:40},agency:{m:50,a:100}};
+const QTGT={3:22,4:50};
+const QBASE={3:300,4:400};
+const W3=[.21,.37,.21,.21],W4=[.29,.35,.36];
+const SC_MULT={cons:.80,base:1.00,opt:1.25};
+let sc='cons',annPct=.20;
+
+function setSc(n,btn){sc=n;document.querySelectorAll('.sc-card').forEach(c=>c.classList.remove('on'));btn.classList.add('on');upd()}
+
+function calcFeeBreak(n,ap){
+  return{
+    solo:  Math.round(n*.4*((1-ap)*FEES.solo.m  +ap*FEES.solo.a)),
+    team:  Math.round(n*.4*((1-ap)*FEES.team.m  +ap*FEES.team.a)),
+    agency:Math.round(n*.2*((1-ap)*FEES.agency.m+ap*FEES.agency.a))
+  };
+}
+
+function calcB(active,q){
+  const tgt=QTGT[q],base=QBASE[q],r=active/tgt;
+  if(r<.8)  return 0;
+  if(r<1.0) return Math.round(base*r);
+  if(r<1.2) return base;
+  if(r<1.5) return Math.round(base*1.25);
+  return Math.round(base*1.5);
+}
+
+function multLabel(r){
+  if(r<.8)  return{txt:'No bonus',cls:'b-red'};
+  if(r<1.0) return{txt:Math.round(r*100)+'% of base',cls:'b-amber'};
+  if(r<1.2) return{txt:'×1.0 — on target',cls:'b-blue'};
+  if(r<1.5) return{txt:'×1.25 — stretch',cls:'b-amber'};
+  return{txt:'×1.5 — top',cls:'b-green'};
+}
+
+function fmt(n){return'€'+Math.round(n).toLocaleString('de-DE')}
+
+function upd(){
+  annPct=parseInt(document.getElementById('ann-sl').value)/100;
+  document.getElementById('ann-out').textContent=Math.round(annPct*100)+'%';
+  const m=SC_MULT[sc];
+  const q3T=Math.round(QTGT[3]*m),q4T=Math.round(QTGT[4]*m);
+  const mC=[];
+  W3.forEach(w=>mC.push(Math.round(q3T*w)));
+  W4.forEach(w=>mC.push(Math.round(q4T*w)));
+  const MONTHS=[{l:'Jun',q:3},{l:'Jul',q:3},{l:'Ago',q:3},{l:'Sep',q:3},{l:'Oct',q:4},{l:'Nov',q:4},{l:'Dic',q:4}];
+  let rows='',totalA=0;
+  MONTHS.forEach((mo,i)=>{
+    const n=mC[i],br=calcFeeBreak(n,annPct),ca=br.solo+br.team+br.agency;
+    totalA+=ca;
+    const qb=mo.q===3?'<span class="badge b-blue" style="font-size:10px">Q3</span>':'<span class="badge b-purple" style="font-size:10px">Q4</span>';
+    rows+=`<tr><td style="font-weight:500">${mo.l}</td><td class="num">${qb}</td><td class="num"><strong>${n}</strong></td><td class="num muted">${Math.round(n*.4)}</td><td class="num muted">${Math.round(n*.4)}</td><td class="num muted">${Math.round(n*.2)}</td><td class="num"><strong>${fmt(ca)}</strong></td></tr>`;
+  });
+  rows+=`<tr style="background:var(--bg-secondary)"><td colspan="2" style="font-weight:500">Total</td><td class="num" style="font-weight:500">${q3T+q4T}</td><td colspan="3"></td><td class="num" style="font-weight:500">${fmt(totalA)}</td></tr>`;
+  document.getElementById('month-body').innerHTML=rows;
+
+  const bQ3=calcB(q3T,3),bQ4=calcB(q4T,4);
+  const rQ3=q3T/QTGT[3],rQ4=q4T/QTGT[4];
+  const mlQ3=multLabel(rQ3),mlQ4=multLabel(rQ4);
+  const bw3=Math.min(100,Math.round(rQ3*100)),bw4=Math.min(100,Math.round(rQ4*100));
+  const bc=r=>r<.8?'#E24B4A':r>=1.2?'#1D9E75':r>=1.0?'#378ADD':'#BA7517';
+
+  document.getElementById('compb-body').innerHTML=`<div class="g2">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:500">Q3 · Jun–Sep</span><span class="badge b-blue">${Math.round(rQ3*100)}% of target</span></div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px">${q3T} active / target 22</div>
+      <div class="pgw"><div class="pgf" style="width:${bw3}%;background:${bc(rQ3)}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);margin-bottom:10px"><span>0</span><span>80% (18)</span><span>100% (22)</span><span>150% (33)</span></div>
+      <div class="rule-row"><span class="rl">Multiplier</span><span class="badge ${mlQ3.cls}">${mlQ3.txt}</span></div>
+      <div class="rule-row" style="border:none"><span class="rl" style="font-weight:500">Comp B — Q3</span><span class="rv" style="font-size:17px">${fmt(bQ3)}</span></div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:13px;font-weight:500">Q4 · Oct–Dec</span><span class="badge b-purple">${Math.round(rQ4*100)}% of target</span></div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px">${q4T} active / target 50</div>
+      <div class="pgw"><div class="pgf" style="width:${bw4}%;background:${bc(rQ4)}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);margin-bottom:10px"><span>0</span><span>80% (40)</span><span>100% (50)</span><span>150% (75)</span></div>
+      <div class="rule-row"><span class="rl">Multiplier</span><span class="badge ${mlQ4.cls}">${mlQ4.txt}</span></div>
+      <div class="rule-row" style="border:none"><span class="rl" style="font-weight:500">Comp B — Q4</span><span class="rv" style="font-size:17px">${fmt(bQ4)}</span></div>
+    </div>
+  </div>`;
+
+  const compB=bQ3+bQ4,base7=Math.round(28000*7/12),ote=base7+totalA+compB+2800;
+  document.getElementById('total-cards').innerHTML=`
+    <div class="mc"><div class="lbl">Base salary (7m)</div><div class="val">${fmt(base7)}</div></div>
+    <div class="mc"><div class="lbl">Comp A total</div><div class="val">${fmt(totalA)}</div><div class="sub">${q3T+q4T} contracts sold</div></div>
+    <div class="mc"><div class="lbl">Comp B total</div><div class="val">${fmt(compB)}</div><div class="sub">Q3 ${fmt(bQ3)} + Q4 ${fmt(bQ4)}</div></div>
+    <div class="mc"><div class="lbl">OTE incl. company bonus</div><div class="val">${fmt(ote)}</div><div class="sub">Annualised ~${fmt(ote/7*12)}</div></div>`;
+}
+
+function toggleRules(){
+  const b=document.getElementById('rules-body'),open=b.style.display==='none';
+  b.style.display=open?'':'none';
+  document.getElementById('rules-lbl').innerHTML=open
+    ?'<i class="ti ti-chevron-down" style="font-size:15px;vertical-align:-2px"></i> Hide'
+    :'<i class="ti ti-chevron-down" style="font-size:15px;vertical-align:-2px"></i> Show';
+}
+upd();
+</script>
+</body>
+</html>
